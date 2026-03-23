@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>React Documentation — Module 33</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #3b82f6;
+      --accent2: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --border: #dbeafe;
+      --text: #1e293b;
+      --muted: #64748b;
+      --code-bg: #1e293b;
+      --code-text: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Hind Siliguri', 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      font-size: 16px;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #1d4ed8 60%, #0ea5e9 100%);
+      color: white;
+      padding: 56px 40px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.88;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 48px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .toc h2 { font-size: 1.15rem; color: var(--accent); margin-bottom: 16px; letter-spacing: 0.5px; }
+    .toc ol { padding-left: 20px; }
+    .toc li { margin: 7px 0; }
+    .toc a { color: var(--primary); text-decoration: none; font-weight: 600; transition: color 0.2s; }
+    .toc a:hover { color: var(--accent); }
+
+    /* ── Section heading ── */
+    .section-label {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h2.section-title {
+      font-size: 1.7rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+    .section-divider {
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      border-radius: 2px;
+      margin: 10px 0 32px;
+    }
+
+    /* ── Topic Card ── */
+    .topic-card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+      transition: box-shadow 0.2s;
+    }
+    .topic-card:hover { box-shadow: 0 4px 20px rgba(59,130,246,0.12); }
+    .topic-card .topic-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      background: var(--accent);
+      color: white;
+      font-weight: 800;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+    .topic-card .topic-header {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .topic-card h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      font-weight: 700;
+      line-height: 1.4;
+      padding-top: 4px;
+    }
+    .topic-card .explanation {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.9;
+    }
+    .key-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 14px 18px;
+    }
+    .key-box strong {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .key-box ul { padding-left: 18px; }
+    .key-box li { font-size: 0.95rem; color: #334155; margin: 4px 0; }
+
+    /* ── Code ── */
+    code.inline {
+      background: #e2e8f0;
+      color: #be185d;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.88em;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 10px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      margin: 16px 0;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+    pre .kw { color: #93c5fd; }
+    pre .fn { color: #86efac; }
+    pre .str { color: #fbbf24; }
+    pre .cm { color: #94a3b8; font-style: italic; }
+    pre .tag { color: #f9a8d4; }
+
+    /* ── Q&A ── */
+    .qa-section { margin-top: 56px; }
+    .qa-card {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    }
+    .qa-card .question {
+      background: linear-gradient(90deg, #eff6ff, #f8fafc);
+      padding: 16px 22px;
+      border-bottom: 1px solid #dbeafe;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 1rem;
+    }
+    .qa-card .question .q-badge {
+      background: var(--accent);
+      color: white;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .qa-card .answer {
+      padding: 16px 22px;
+      color: #334155;
+      font-size: 0.97rem;
+      line-height: 1.85;
+    }
+    .qa-card .answer-badge {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* ── Practice ── */
+    .practice-section { margin-top: 56px; }
+    .practice-card {
+      background: var(--card);
+      border-left: 4px solid var(--accent2);
+      border-radius: 0 12px 12px 0;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+    }
+    .practice-card .prob-header {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .practice-card .prob-num {
+      background: var(--accent2);
+      color: white;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .practice-card h4 { font-size: 1.02rem; color: var(--primary); font-weight: 700; }
+    .practice-card p { color: #475569; font-size: 0.96rem; line-height: 1.8; }
+    .practice-card .hint {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #78350f;
+    }
+    .practice-card .hint strong { color: #92400e; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 28px;
+      font-size: 0.9rem;
+    }
+    footer strong { color: white; }
+
+    /* ── Tags ── */
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tag {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* ── Highlight quote ── */
+    blockquote {
+      border-left: 4px solid var(--accent2);
+      background: #fffbeb;
+      padding: 14px 20px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      color: #78350f;
+      font-style: italic;
+      font-size: 0.97rem;
+    }
+
+    @media print {
+      header { padding: 32px 24px; }
+      .topic-card { break-inside: avoid; }
+      .qa-card { break-inside: avoid; }
+      .practice-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<header>
+  <div class="badge">Module 33 · React Series</div>
+  <h1>⚛️ React — সম্পূর্ণ Documentation</h1>
+  <p>Bangla + English Mixed · সহজ ভাষায় React শেখার গাইড</p>
+</header>
+
+<!-- ══════════════════════ CONTAINER ══════════════════════ -->
+<div class="container">
+
+  <!-- Table of Contents -->
+  <div class="toc">
+    <h2>📑 বিষয়সূচী — Table of Contents</h2>
+    <ol>
+      <li><a href="#t1">Module Introduction, Project Setup &amp; React Extension Pack</a></li>
+      <li><a href="#t2">Display Countries in a Simple Way</a></li>
+      <li><a href="#t3">Show Flags &amp; Handle Data Error</a></li>
+      <li><a href="#t4">Use Style in React — 3 Columns Layout &amp; Conditional Text</a></li>
+      <li><a href="#t5">Conditional CSS &amp; Toggle State Based on Click</a></li>
+      <li><a href="#t6">Lift Up State &amp; Pass Handler as Props</a></li>
+      <li><a href="#t7">(Advanced) Lift Up State in Arrays by Comparing Reference</a></li>
+      <li><a href="#t8">(Recap) Lift Up State for Flags &amp; Handle Immutable Array</a></li>
+      <li><a href="#t9">Deploy — Surge or Netlify</a></li>
+      <li><a href="#t10">Let AI Guide You about React</a></li>
+      <li><a href="#qa">❓ প্রশ্ন ও উত্তর — Q&amp;A</a></li>
+      <li><a href="#practice">🧠 Practice Problems</a></li>
+    </ol>
+  </div>
+
+  <!-- ───────────── TOPICS ───────────── -->
+  <div class="section-label">Topics</div>
+  <h2 class="section-title" id="topics">Module 33 — Topic Breakdown</h2>
+  <div class="section-divider"></div>
+
+  <!-- Topic 1 -->
+  <div class="topic-card" id="t1">
+    <div class="topic-header">
+      <span class="topic-num">1</span>
+      <h3>33-1 · Module Introduction, Project Setup &amp; React Extension Pack</h3>
+    </div>
+    <div class="explanation">
+      এই পর্বে আমরা React module এর সাথে পরিচিত হই এবং একটি নতুন project তৈরি করি।
+      <strong>Create React App (CRA)</strong> অথবা <strong>Vite</strong> দিয়ে project setup করা হয়।
+      VS Code এ <em>React Extension Pack</em> install করলে কাজ অনেক সহজ হয়ে যায় —
+      যেমন ES7 snippets, Prettier, Bracket Pair Colorizer ইত্যাদি।<br/><br/>
+      <em>Project টি হবে "Rest Countries" — বিশ্বের দেশগুলোর তথ্য দেখানোর একটি React App।</em>
+    </div>
+    <div class="key-box">
+      <strong>🔑 Key Concepts</strong>
+      <ul>
+        <li>Vite দিয়ে project তৈরি: <code class="inline">npm create vite@latest</code></li>
+        <li>Dependencies install: <code class="inline">npm install</code> → <code class="inline">npm run dev</code></li>
+        <li>VS Code extensions: ESLint, Prettier, ES7+ React Snippets</li>
+        <li>Component structure: <code class="inline">src/</code> folder এ App.jsx, components/ folder</li>
+      </ul>
+    </div>
+    <div class="tag-row">
+      <span class="tag">Vite</span>
+      <span class="tag">Project Setup</span>
+      <span class="tag">VS Code Extensions</span>
+    </div>
+  </div>
+
+  <!-- Topic 2 -->
+  <div class="topic-card" id="t2">
+    <div class="topic-header">
+      <span class="topic-num">2</span>
+      <h3>33-2 · Display Countries in a Simple Way</h3>
+    </div>
+    <div class="explanation">
+      এই পর্বে আমরা <strong>REST Countries API</strong> থেকে data fetch করে দেশের তালিকা display করি।
+      React এ <code class="inline">useEffect</code> এবং <code class="inline">useState</code> ব্যবহার করে
+      API call করা হয়। Fetch করা data একটি array এ রাখা হয় এবং <code class="inline">.map()</code> দিয়ে
+      প্রতিটি দেশ render করা হয়।
+    </div>
+<pre><span class="kw">const</span> [countries, setCountries] = <span class="fn">useState</span>([]);
+
+<span class="fn">useEffect</span>(() =&gt; {
+  <span class="fn">fetch</span>(<span class="str">'https://restcountries.com/v3.1/all'</span>)
+    .then(res =&gt; res.<span class="fn">json</span>())
+    .then(data =&gt; <span class="fn">setCountries</span>(data));
+}, []);
+
+<span class="cm">// JSX — render করা</span>
+{countries.<span class="fn">map</span>(country =&gt; (
+  <span class="tag">&lt;p&gt;</span>{country.name.common}<span class="tag">&lt;/p&gt;</span>
+))}</pre>
+    <div class="key-box">
+      <strong>🔑 Key Concepts</strong>
+      <ul>
+        <li>useState দিয়ে empty array initialize করা</li>
+        <li>useEffect — component mount হলে API call করা</li>
+        <li>.map() দিয়ে list render করা</li>
+        <li>প্রতিটি item এ unique <code class="inline">key</code> prop দেওয়া জরুরি</li>
+      </ul>
+    </div>
+    <div class="tag-row">
+      <span class="tag">useState</span>
+      <span class="tag">useEffect</span>
+      <span class="tag">API Fetch</span>
+      <span class="tag">.map()</span>
+    </div>
+  </div>
+
+  <!-- Topic 3 -->
+  <div class="topic-card" id="t3">
+    <div class="topic-header">
+      <span class="topic-num">3</span>
+      <h3>33-3 · Show Flags &amp; Handle Data Error</h3>
+    </div>
+    <div class="explanation">
+      প্রতিটি দেশের <strong>flag image</strong> show করা হয় API এর <code class="inline">flags.png</code>
+      field থেকে। Error handling এর জন্য <code class="inline">try-catch</code> অথবা
+      <code class="inline">.catch()</code> ব্যবহার করা হয়। যদি API fail করে বা data
+      পাওয়া না যায়, সেক্ষেত্রে user কে একটি error message দেখানো হয়।
+    </div>
+<pre><span class="kw">const</span> [error, setError] = <span class="fn">useState</span>(<span class="kw">null</span>);
+
+<span class="fn">fetch</span>(<span class="str">'https://restcountries.com/v3.1/all'</span>)
+  .then(res =&gt; {
+    <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> <span class="fn">Error</span>(<span class="str">'Failed!'</span>);
+    <span class="kw">return</span> res.<span class="fn">json</span>();
+  })
+  .then(data =&gt; <span class="fn">setCountries</span>(data))
+  .<span class="fn">catch</span>(err =&gt; <span class="fn">setError</span>(err.message));
+
+<span class="cm">// JSX — conditional render</span>
+{error &amp;&amp; <span class="tag">&lt;p className="error"&gt;</span>{error}<span class="tag">&lt;/p&gt;</span>}
+
+<span class="tag">&lt;img</span> src={country.flags.png} alt={country.name.common} <span class="tag">/&gt;</span></pre>
+    <div class="key-box">
+      <strong>🔑 Key Concepts</strong>
+      <ul>
+        <li>error state আলাদা করে রাখা</li>
+        <li>.catch() দিয়ে network error handle করা</li>
+        <li>res.ok check করে HTTP error detect করা</li>
+        <li>img tag এ alt text দেওয়া — accessibility</li>
+      </ul>
+    </div>
+    <div class="tag-row">
+      <span class="tag">Error Handling</span>
+      <span class="tag">Conditional Render</span>
+      <span class="tag">Flags</span>
+    </div>
+  </div>
+
+  <!-- Topic 4 -->
+  <div class="topic-card" id="t4">
+    <div class="topic-header">
+      <span class="topic-num">4</span>
+      <h3>33-4 · Use Style in React — 3 Columns Layout &amp; Conditional Text</h3>
+    </div>
+    <div class="explanation">
+      React এ style দেওয়ার তিনটি উপায় আছে: <strong>inline style</strong>,
+      <strong>CSS class</strong>, এবং <strong>CSS Module</strong>।
+      দেশের কার্ডগুলো 3-column grid এ সাজানো হয়। Conditional text মানে হলো —
+      যদি কোনো field এর data না থাকে তাহলে "N/A" দেখানো।
+    </div>
+<pre><span class="cm">/* CSS Grid — 3 columns */</span>
+.countries-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+<span class="cm">// Conditional Text — JSX</span>
+<span class="tag">&lt;p&gt;</span>Capital: {country.capital?.[0] || <span class="str">'N/A'</span>}<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;p&gt;</span>Population: {country.population &gt; 0
+  ? country.population.<span class="fn">toLocaleString</span>()
+  : <span class="str">'Unknown'</span>}<span class="tag">&lt;/p&gt;</span></pre>
+    <div class="key-box">
+      <strong>🔑 Key Concepts</strong>
+      <ul>
+        <li>CSS Grid: <code class="inline">grid-template-columns: repeat(3, 1fr)</code></li>
+        <li>React inline style: <code class="inline">style={{ color: 'red' }}</code> — double curly brace</li>
+        <li>Optional chaining: <code class="inline">country.capital?.[0]</code></li>
+        <li>Ternary operator দিয়ে conditional text render</li>
+      </ul>
+    </div>
+    <div class="tag-row">
+      <span class="tag">CSS Grid</span>
+      <span class="tag">Inline Style</span>
+      <span class="tag">Conditional Text</span>
+      <span class="tag">Optional Chaining</span>
+    </div>
+  </div>
+
+  <!-- Topic 5 -->
+  <div class="topic-card" id="t5">
+    <div class="topic-header">
+      <span class="topic-num">5</span>
+      <h3>33-5 · Conditional CSS &amp; Toggle State Based on Click</h3>
+    </div>
+    <div class="explanation">
+      এই পর্বে আমরা শিখি কীভাবে একটি button click করলে state পরিবর্তন হয়
+      এবং সেই state অনুযায়ী CSS class বদলায়। যেমন — একটি card কে "selected"
+      করলে তার border বা background বদলে যাবে। এটাকে <strong>Toggle State</strong> বলে।
+    </div>
+<pre><span class="kw">const</span> [selected, setSelected] = <span class="fn">useState</span>(<span class="kw">false</span>);
+
+<span class="tag">&lt;div</span>
+  className={selected ? <span class="str">'card selected'</span> : <span class="str">'card'</span>}
+  onClick={() =&gt; <span class="fn">setSelected</span>(!selected)}
+<span class="tag">&gt;</span>
+  {selected ? <span class="str">'✅ Selected'</span> : <span class="str">'Click to Select'</span>}
+<span class="tag">&lt;/div&gt;</span></pre>
+    <div class="key-box">
+      <strong>🔑 Key Concepts</strong>
+      <ul>
+        <li>Boolean state: true/false toggle</li>
+        <li>Conditional className: ternary দিয়ে class বদলানো</li>
+        <li>onClick handler এ arrow function</li>
+        <li>State change হলে React automatically re-render করে</li>
+      </ul>
+    </div>
+    <div class="tag-row">
+      <span class="tag">Toggle</span>
+      <span class="tag">Conditional CSS</span>
+      <span class="tag">onClick</span>
+      <span class="tag">Re-render</span>
+    </div>
+  </div>
+
+  <!-- Topic 6 -->
+  <div class="topic-card" id="t6">
+    <div class="topic-header">
+      <span class="topic-num">6</span>
+      <h3>33-6 · Lift Up State &amp; Pass Handler as Props</h3>
+    </div>
+    <div class="explanation">
+      যখন দুটি sibling component এর মধ্যে state share করতে হয়, তখন state টিকে
+      তাদের common parent component এ নিয়ে যাওয়া হয় — এটিকেই <strong>"Lift Up State"</strong>
+      বলে। Parent থেকে child component এ handler function props হিসেবে পাঠানো হয়।
+    </div>
+<pre><span class="cm">// Parent Component</span>
+<span class="kw">const</span> [visitedCountries, setVisitedCountries] = <span class="fn">useState</span>([]);
+
+<span class="kw">const</span> <span class="fn">handleSelect</span> = (country) =&gt; {
+  <span class="fn">setVisitedCountries</span>([...visitedCountries, country]);
+};
+
+<span class="tag">&lt;CountryCard</span> country={c} onSelect={handleSelect} <span class="tag">/&gt;</span>
+
+<span class="cm">// Child Component</span>
+<span class="kw">const</span> CountryCard = ({ country, onSelect }) =&gt; (
+  <span class="tag">&lt;button</span> onClick={() =&gt; <span class="fn">onSelect</span>(country)}<span class="tag">&gt;</span>Visit<span class="tag">&lt;/button&gt;</span>
+);</pre>
+    <div class="key-box">
+      <strong>🔑 Key Concepts</strong>
+      <ul>
+        <li>Lift Up State — shared state কে parent এ নিয়ে যাওয়া</li>
+        <li>Props drilling — parent → child এ function পাঠানো</li>
+        <li>Spread operator: <code class="inline">[...prev, newItem]</code></li>
+        <li>One-way data flow — React এর মূলনীতি</li>
+      </ul>
+    </div>
+    <div class="tag-row">
+      <span class="tag">Lift Up State</span>
+      <span class="tag">Props</span>
+      <span class="tag">Handler</span>
+      <span class="tag">One-way Data Flow</span>
+    </div>
+  </div>
+
+  <!-- Topic 7 -->
+  <div class="topic-card" id="t7">
+    <div class="topic-header">
+      <span class="topic-num">7</span>
+      <h3>33-7 · (Advanced) Lift Up State in Arrays by Comparing Reference</h3>
+    </div>
+    <div class="explanation">
+      এটি একটি advanced concept। JavaScript এ objects এবং arrays
+      <strong>reference type</strong> — মানে দুটি object একই দেখতে হলেও তারা আলাদা reference।
+      এই কারণে array এ duplicate item check করতে
+      <code class="inline">===</code> দিয়ে reference compare করা হয়।
+      React এ <code class="inline">.find()</code> বা <code class="inline">.some()</code> দিয়ে
+      check করা যায় কোনো item already added কিনা।
+    </div>
+<pre><span class="kw">const</span> <span class="fn">handleSelect</span> = (country) =&gt; {
+  <span class="cm">// Reference compare — same object কিনা check</span>
+  <span class="kw">const</span> alreadyAdded = visitedCountries.<span class="fn">some</span>(
+    c =&gt; c === country  <span class="cm">// reference equality</span>
+  );
+  <span class="kw">if</span> (!alreadyAdded) {
+    <span class="fn">setVisitedCountries</span>([...visitedCountries, country]);
+  }
+};</pre>
+    <blockquote>
+      💡 API থেকে আসা প্রতিটি object এর একটি unique reference থাকে।
+      তাই same country object টাকেই compare করলে সঠিক result পাওয়া যায়।
+    </blockquote>
+    <div class="key-box">
+      <strong>🔑 Key Concepts</strong>
+      <ul>
+        <li>Reference type vs Value type — JS fundamental</li>
+        <li>.some() দিয়ে duplicate check</li>
+        <li>Spread দিয়ে immutable array update</li>
+        <li>Guard clause দিয়ে duplicate avoid করা</li>
+      </ul>
+    </div>
+    <div class="tag-row">
+      <span class="tag">Reference Type</span>
+      <span class="tag">Array Methods</span>
+      <span class="tag">.some()</span>
+      <span class="tag">Advanced State</span>
+    </div>
+  </div>
+
+  <!-- Topic 8 -->
+  <div class="topic-card" id="t8">
+    <div class="topic-header">
+      <span class="topic-num">8</span>
+      <h3>33-8 · (Recap) Lift Up State for Flags &amp; Handle Immutable Array</h3>
+    </div>
+    <div class="explanation">
+      এই পর্বে আগের topics গুলো recap করা হয়।
+      Flag selection এর জন্য state lift up করা হয় এবং
+      <strong>immutable array</strong> technique ব্যবহার করা হয়।
+      Immutable মানে — original array কে কখনো directly modify না করা;
+      বরং নতুন array তৈরি করে state update করা।
+      Remove করার জন্য <code class="inline">.filter()</code> ব্যবহার করা হয়।
+    </div>
+<pre><span class="cm">// ✅ Remove — immutable way</span>
+<span class="kw">const</span> <span class="fn">handleRemove</span> = (country) =&gt; {
+  <span class="fn">setVisitedCountries</span>(
+    visitedCountries.<span class="fn">filter</span>(c =&gt; c !== country)
+  );
+};
+
+<span class="cm">// ❌ Wrong — directly mutate করা</span>
+<span class="cm">// visitedCountries.push(country) — এটা করা যাবে না!</span></pre>
+    <div class="key-box">
+      <strong>🔑 Key Concepts</strong>
+      <ul>
+        <li>Immutable update — always return new array</li>
+        <li>.filter() দিয়ে item remove করা</li>
+        <li>Spread operator দিয়ে item add করা</li>
+        <li>React state কখনো directly mutate করা যাবে না</li>
+      </ul>
+    </div>
+    <div class="tag-row">
+      <span class="tag">Immutable Array</span>
+      <span class="tag">.filter()</span>
+      <span class="tag">Recap</span>
+      <span class="tag">State Update</span>
+    </div>
+  </div>
+
+  <!-- Topic 9 -->
+  <div class="topic-card" id="t9">
+    <div class="topic-header">
+      <span class="topic-num">9</span>
+      <h3>33-9 · Deploy — Surge or Netlify</h3>
+    </div>
+    <div class="explanation">
+      Project তৈরি হয়ে গেলে সেটি internet এ deploy করতে হয়।
+      দুটি জনপ্রিয় platform হলো <strong>Surge</strong> এবং <strong>Netlify</strong>।
+      Surge দিয়ে CLI থেকে সহজে deploy করা যায়।
+      Netlify দিয়ে GitHub connect করে automatic deploy করা যায়।
+    </div>
+<pre><span class="cm"># Build করা</span>
+npm run build
+
+<span class="cm"># Surge deploy</span>
+npm install --global surge
+surge dist/
+
+<span class="cm"># Netlify CLI deploy</span>
+npm install --global netlify-cli
+netlify deploy --prod --dir=dist</pre>
+    <div class="key-box">
+      <strong>🔑 Key Concepts</strong>
+      <ul>
+        <li>Build command: <code class="inline">npm run build</code> → dist/ folder তৈরি হয়</li>
+        <li>Surge: quick CLI deploy, free subdomain পাওয়া যায়</li>
+        <li>Netlify: GitHub integration, automatic CI/CD, custom domain</li>
+        <li>Environment variables — API key গুলো .env এ রাখতে হবে</li>
+      </ul>
+    </div>
+    <div class="tag-row">
+      <span class="tag">Deployment</span>
+      <span class="tag">Surge</span>
+      <span class="tag">Netlify</span>
+      <span class="tag">Build</span>
+    </div>
+  </div>
+
+  <!-- Topic 10 -->
+  <div class="topic-card" id="t10">
+    <div class="topic-header">
+      <span class="topic-num">10</span>
+      <h3>33-10 · Let AI Guide You about React</h3>
+    </div>
+    <div class="explanation">
+      এই পর্বে বলা হয়েছে কীভাবে <strong>AI tools</strong> (ChatGPT, Claude, GitHub Copilot)
+      ব্যবহার করে React শেখা এবং problem solve করা যায়।
+      AI কে সঠিক prompt দিলে সে code explain করে, bug fix করে, এবং best practice suggest করে।
+      তবে AI এর output সবসময় বুঝে নেওয়া উচিত — blindly copy-paste নয়।
+    </div>
+    <blockquote>
+      "AI is your assistant, not your replacement. শিখতে হবে নিজেকে, AI শুধু guide করবে।"
+    </blockquote>
+    <div class="key-box">
+      <strong>🔑 Key Concepts</strong>
+      <ul>
+        <li>Effective prompting — context দিয়ে প্রশ্ন করা</li>
+        <li>AI দিয়ে code review করানো</li>
+        <li>Error message paste করে solution চাওয়া</li>
+        <li>GitHub Copilot — in-editor AI assistance</li>
+      </ul>
+    </div>
+    <div class="tag-row">
+      <span class="tag">AI Tools</span>
+      <span class="tag">ChatGPT</span>
+      <span class="tag">GitHub Copilot</span>
+      <span class="tag">Prompting</span>
+    </div>
+  </div>
+
+  <!-- ══════════ Q & A ══════════ -->
+  <div class="qa-section" id="qa">
+    <div class="section-label">Q &amp; A</div>
+    <h2 class="section-title">❓ প্রশ্ন ও উত্তর — Questions &amp; Answers</h2>
+    <div class="section-divider"></div>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="q-badge">1</span>
+        React এ state কী এবং কেন দরকার?
+      </div>
+      <div class="answer">
+        <span class="answer-badge">✅ ANSWER</span>
+        State হলো React component এর <strong>dynamic data</strong> যা সময়ের সাথে পরিবর্তন হতে পারে।
+        <code class="inline">useState</code> hook দিয়ে state declare করা হয়।
+        State পরিবর্তন হলে React automatically component re-render করে UI update করে।
+        Example: country list, selected flag, error message — সবই state এ রাখা হয়।
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="q-badge">2</span>
+        "Lift Up State" কেন করতে হয়? একটি উদাহরণ দিন।
+      </div>
+      <div class="answer">
+        <span class="answer-badge">✅ ANSWER</span>
+        যখন দুটি sibling component কে একই data share করতে হয়, তখন state কে
+        তাদের <strong>common parent</strong> এ নিয়ে যেতে হয় — এটিকেই Lift Up State বলে।
+        উদাহরণ: CountryCard এবং VisitedList উভয়কে <code class="inline">visitedCountries</code>
+        array ব্যবহার করতে হবে, তাই এটি App component এ রাখা হয়।
+        Parent থেকে handler function props হিসেবে child এ পাঠানো হয়।
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="q-badge">3</span>
+        Immutable array update মানে কী? কেন প্রয়োজন?
+      </div>
+      <div class="answer">
+        <span class="answer-badge">✅ ANSWER</span>
+        React এ state array কে <strong>directly modify করা যায় না</strong> —
+        যেমন <code class="inline">.push()</code> বা <code class="inline">.splice()</code> ব্যবহার করলে
+        React বুঝতে পারে না যে state পরিবর্তন হয়েছে।
+        তাই সবসময় নতুন array তৈরি করতে হয়:
+        add করতে <code class="inline">[...prev, newItem]</code> এবং
+        remove করতে <code class="inline">.filter()</code> ব্যবহার করা হয়।
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="q-badge">4</span>
+        useEffect এর dependency array কী করে?
+      </div>
+      <div class="answer">
+        <span class="answer-badge">✅ ANSWER</span>
+        <code class="inline">useEffect</code> এর দ্বিতীয় argument হলো dependency array (<code class="inline">[]</code>)।
+        এটি খালি <code class="inline">[]</code> হলে effect শুধু component mount হওয়ার সময় একবার run হয় —
+        যেটি API call করার জন্য perfect।
+        Array এ কোনো value দিলে সেই value পরিবর্তন হলে effect আবার run হয়।
+        Array না দিলে প্রতিটি re-render এ effect চলে — যা infinite loop তৈরি করতে পারে।
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="q-badge">5</span>
+        JavaScript এ reference equality মানে কী? React এ কোথায় কাজে লাগে?
+      </div>
+      <div class="answer">
+        <span class="answer-badge">✅ ANSWER</span>
+        JavaScript এ objects এবং arrays <strong>reference type</strong> —
+        <code class="inline">{ a: 1 } === { a: 1 }</code> হলো <code class="inline">false</code>
+        কারণ এরা আলাদা memory তে আছে।
+        কিন্তু API থেকে আসা একটি নির্দিষ্ট country object কে যদি variable এ রাখি,
+        তাহলে সেই same reference দিয়ে <code class="inline">===</code> compare করলে
+        ঠিকমতো match করবে।
+        React এ duplicate check করতে এই concept কাজে লাগে।
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ PRACTICE ══════════ -->
+  <div class="practice-section" id="practice">
+    <div class="section-label">Practice</div>
+    <h2 class="section-title">🧠 Practice Problems</h2>
+    <div class="section-divider"></div>
+
+    <div class="practice-card">
+      <div class="prob-header">
+        <span class="prob-num">1</span>
+        <h4>Counter with State — State দিয়ে Counter তৈরি করো</h4>
+      </div>
+      <p>
+        একটি React component তৈরি করো যেখানে একটি number শুরুতে 0 থাকবে।
+        তিনটি button থাকবে: <strong>Increment (+1)</strong>, <strong>Decrement (-1)</strong>,
+        এবং <strong>Reset (0)</strong>। Counter কখনো 0 এর নিচে যেতে পারবে না।
+      </p>
+      <div class="hint">
+        <strong>💡 Hint:</strong> useState দিয়ে count রাখো। Decrement এ condition check করো:
+        <code class="inline">count &gt; 0 ? count - 1 : 0</code>
+      </div>
+    </div>
+
+    <div class="practice-card">
+      <div class="prob-header">
+        <span class="prob-num">2</span>
+        <h4>Product List with API — Props দিয়ে ProductCard তৈরি</h4>
+      </div>
+      <p>
+        <code class="inline">https://fakestoreapi.com/products</code> থেকে product list fetch করো।
+        প্রতিটি product এর জন্য একটি <strong>ProductCard component</strong> তৈরি করো
+        যেটি props হিসেবে <code class="inline">title</code>, <code class="inline">price</code>,
+        এবং <code class="inline">image</code> receive করবে।
+        Error এবং loading state handle করতে হবে।
+      </p>
+      <div class="hint">
+        <strong>💡 Hint:</strong> useEffect + useState দিয়ে data fetch করো।
+        Loading: <code class="inline">if (loading) return &lt;p&gt;Loading...&lt;/p&gt;</code>
+      </div>
+    </div>
+
+    <div class="practice-card">
+      <div class="prob-header">
+        <span class="prob-num">3</span>
+        <h4>Favorite Toggle — Conditional Rendering দিয়ে ♥ Feature</h4>
+      </div>
+      <p>
+        Product list এ প্রতিটি product card এ একটি <strong>Favorite button</strong> যোগ করো।
+        Click করলে heart icon এর color বদলাবে (❤️ / 🤍) এবং
+        page এর উপরে "Favorites: X" দেখাবে।
+        Favorite list আলাদা section এ show করো।
+      </p>
+      <div class="hint">
+        <strong>💡 Hint:</strong> favorites array কে parent এ রাখো (Lift Up State)।
+        Toggle logic: <code class="inline">.some()</code> দিয়ে check করো, .filter() দিয়ে remove করো।
+      </div>
+    </div>
+
+    <div class="practice-card">
+      <div class="prob-header">
+        <span class="prob-num">4</span>
+        <h4>Search &amp; Filter — Array State Update করো</h4>
+      </div>
+      <p>
+        Country list এ একটি <strong>search input</strong> যোগ করো।
+        User যা type করবে তার উপর ভিত্তি করে country name filter করে দেখাও।
+        Search box empty থাকলে সব country দেখাও।
+        Case-insensitive search implement করো।
+      </p>
+      <div class="hint">
+        <strong>💡 Hint:</strong> <code class="inline">searchTerm</code> state রাখো।
+        Display এর সময় filter করো: <code class="inline">countries.filter(c =&gt; c.name.common.toLowerCase().includes(searchTerm.toLowerCase()))</code>
+      </div>
+    </div>
+
+    <div class="practice-card">
+      <div class="prob-header">
+        <span class="prob-num">5</span>
+        <h4>Theme Toggle — Conditional CSS দিয়ে Dark/Light Mode</h4>
+      </div>
+      <p>
+        পুরো App এ একটি <strong>Dark/Light mode toggle</strong> যোগ করো।
+        Button click করলে <code class="inline">dark</code> class toggle হবে।
+        Dark mode এ background dark এবং text light হবে।
+        Button text বদলাবে: "🌙 Dark Mode" / "☀️ Light Mode"।
+      </p>
+      <div class="hint">
+        <strong>💡 Hint:</strong> <code class="inline">isDark</code> boolean state রাখো।
+        App div এ: <code class="inline">className={isDark ? 'app dark' : 'app'}</code>
+        CSS এ <code class="inline">.dark</code> class এর জন্য আলাদা styling দাও।
+      </div>
+    </div>
+
+  </div><!-- end practice -->
+
+</div><!-- end container -->
+
+<footer>
+  <p>⚛️ <strong>React Module 33</strong> — Bangla + English Documentation</p>
+  <p style="margin-top:8px; font-size:0.82rem; opacity:0.7;">
+    Topics: useState · useEffect · Props · Lift Up State · API Fetch · Deployment · AI Tools
+  </p>
+</footer>
+
+</body>
+</html>
